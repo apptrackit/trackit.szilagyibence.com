@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TrackIt | Body & Fitness Tracking</title>
+    <meta name="description" content="Comprehensive iOS fitness and body tracking app with Apple Health integration. Track weight, body fat, measurements, and progress photos with beautiful charts and analytics." />
+
+    <!-- Smart App Banner (iOS Safari) -->
+    <meta name="apple-itunes-app" content="app-id=YOUR_APP_ID, app-argument=https://apps.apple.com/us/app/trackit/id=YOUR_APP_ID" />
+
+    <!-- Theme/UI colors for iOS Safari and Android Chrome -->
+    <meta name="theme-color" content="#007AFF" />
+    <meta name="theme-color" content="#007AFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1C1C1E" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph / Twitter (basic) -->
+    <meta property="og:title" content="TrackIt | Body & Fitness Tracking" />
+    <meta property="og:description" content="Track your fitness journey with comprehensive body measurements, Apple Health sync, progress photos, and beautiful analytics charts." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:site_name" content="TrackIt" />
+    <meta name="twitter:title" content="TrackIt | Body & Fitness Tracking" />
+    <meta name="twitter:description" content="Track your fitness journey with comprehensive body measurements, Apple Health sync, progress photos, and beautiful analytics charts." />
+    <meta name="twitter:image" content="images/hero.png" />
+    <meta name="keywords" content="body tracking, fitness app, apple health, weight tracking, body measurements, progress photos, BMI calculator, body fat tracking, fitness analytics, iOS health app, body circumference, lean body mass, fitness progress, health metrics, workout tracking, apple watch, health sync, fitness charts, body composition, measurement tracking" />
+
+    <!-- Canonical + icons -->
+    <link rel="canonical" href="" id="canonical-link" />
+    <!-- Favicons (place files under /favicon) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png" />
+    <link rel="manifest" href="favicon/site.webmanifest" />
+    <link rel="shortcut icon" href="favicon/favicon.ico" />
+    <!-- Optional explicit Android icons (also covered by manifest) -->
+    <link rel="icon" sizes="192x192" href="favicon/android-chrome-192x192.png" />
+    <link rel="icon" sizes="512x512" href="favicon/android-chrome-512x512.png" />
+    <link rel="preload" as="image" href="images/hero.png" />
+    <meta name="robots" content="index,follow" />
+
+    <!-- Fonts: use system UI sans-serif stack (no external requests) -->
+
+    <!-- Speed up App Store badge load -->
+    <link rel="preconnect" href="https://toolbox.marketingtools.apple.com" crossorigin />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Ensure og:url and canonical reflect the deployed URL -->
+    <script>
+      (function () {
+        var url = window.location.href.split('#')[0];
+        var canonical = document.getElementById('canonical-link');
+        if (canonical) canonical.setAttribute('href', url);
+        var og = document.querySelector('meta[property="og:url"]');
+        if (!og) {
+          og = document.createElement('meta');
+          og.setAttribute('property', 'og:url');
+          document.head.appendChild(og);
+        }
+        og.setAttribute('content', url);
+      })();
+    </script>
+
+    <!-- FAQPage structured data for richer snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Is TrackIt free to use?","acceptedAnswer":{"@type":"Answer","text":"TrackIt works offline and includes core tracking features for free. Optional backend sync for multi-device access and advanced analytics may require a subscription."}},
+        {"@type":"Question","name":"How does Apple Health sync work?","acceptedAnswer":{"@type":"Answer","text":"TrackIt syncs bidirectionally with Apple Health, importing and exporting weight, height, body fat percentage, and waist circumference. Background sync happens every 5 minutes when authorized."}},
+        {"@type":"Question","name":"What measurements can I track?","acceptedAnswer":{"@type":"Answer","text":"Track weight, height, body fat, BMI, waist, bicep, chest, thigh circumferences. The app automatically calculates lean body mass, fat mass, FFMI, BMR, and body surface area."}},
+        {"@type":"Question","name":"Can I take progress photos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Capture and organize progress photos by date with secure storage. Compare before/after photos side-by-side to visualize your changes over time."}},
+        {"@type":"Question","name":"Does TrackIt work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. All core features work offline with local data storage. Optional cloud sync provides backup and multi-device access when connected."}},
+        {"@type":"Question","name":"What analytics are available?","acceptedAnswer":{"@type":"Answer","text":"Interactive charts and trends with multiple time frames (weekly, monthly, 6-month, yearly, all-time). View progress insights and automated analysis of your measurement trends."}},
+        {"@type":"Question","name":"Is my data secure and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Data is stored locally by default with optional encrypted cloud backup. Respects iOS Health app privacy settings with granular control over data sharing."}},
+        {"@type":"Question","name":"Can I export my data?","acceptedAnswer":{"@type":"Answer","text":"Yes. Export your measurement data in CSV format for backup or migration to other platforms at any time."}},
+        {"@type":"Question","name":"Which devices are supported?","acceptedAnswer":{"@type":"Answer","text":"TrackIt requires iOS 17.0+ and works seamlessly with Apple Watch for automatic data collection."}},
+        {"@type":"Question","name":"How accurate are the calculated metrics?","acceptedAnswer":{"@type":"Answer","text":"Calculated metrics like BMI, FFMI, BMR, and body composition use scientifically validated formulas based on your measurements for accurate estimates."}}
+      ]
+    }
+    </script>
+
+    <!-- Schema.org: App + Website structured data (TrackIt) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "TrackIt",
+      "url": "",
+      "about": {
+        "@type": "MobileApplication",
+        "name": "TrackIt | Body & Fitness Tracking",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "iOS",
+        "downloadUrl": "https://apps.apple.com/app/trackit/idYOUR_APP_ID",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "description": "Comprehensive iOS fitness and body tracking app with Apple Health integration, progress photos, and detailed analytics for your fitness journey."
+      }
+    }
+    </script>
+    
+    <!-- SoftwareApplication structured data (TrackIt) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "TrackIt | Body & Fitness Tracking",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "iOS",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+      "downloadUrl": "https://apps.apple.com/app/trackit/idYOUR_APP_ID",
+      "description": "Track your fitness journey with comprehensive body measurements, Apple Health sync, progress photos, and beautiful analytics charts. Local-first with optional cloud backup."
+    }
+    </script>
+  </head>
+  <body>
+    <nav class="top-nav" aria-label="Primary">
+      <div class="container nav-inner">
+        <a href="#" class="brand" aria-label="TrackIt home">TrackIt</a>
+        <a class="btn download-btn" href="https://apps.apple.com/app/trackit/idYOUR_APP_ID" target="_blank" rel="noopener">Get TrackIt</a>
+      </div>
+    </nav>
+
+    <!-- Floating App Store badge (shows at bottom until scroll) -->
+    <div class="appstore-floater" aria-label="Download TrackIt on the App Store">
+      <a href="https://apps.apple.com/app/trackit/idYOUR_APP_ID" target="_blank" rel="noopener" aria-label="Download on the App Store">
+        <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1736726400" alt="Download on the App Store" />
+      </a>
+    </div>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <div class="hero-titles">
+            <p class="ios-badge" aria-label="Track Your Body Progress"><span class="ios-badge-text">Track Your Body Progress</span></p>
+            <h1 class="app-title">TrackIt</h1>
+            <p class="app-subtitle">Body Measurements &amp; Apple Health Integration</p>
+          </div>
+          <div class="cta cta-desktop">
+            <!-- App Store badge (provided) -->
+            <a href="https://apps.apple.com/app/trackit/idYOUR_APP_ID" style="display: inline-block;">
+              <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1736726400" alt="Download on the App Store" style="width: 245px; height: 82px; vertical-align: middle; object-fit: contain;" />
+            </a>
+          </div>
+        </div>
+
+        <img src="images/hero.png" alt="TrackIt app dashboard showing body measurements and progress charts" class="hero-image" fetchpriority="high" decoding="async" />
+
+        <div class="cta cta-mobile">
+          <!-- App Store badge (provided) -->
+          <a href="https://apps.apple.com/app/trackit/idYOUR_APP_ID" style="display: inline-block;">
+            <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1736726400" alt="Download on the App Store" style="width: 245px; height: 82px; vertical-align: middle; object-fit: contain;" />
+          </a>
+        </div>
+
+        <p class="hero-blurb">
+          Comprehensive iOS fitness and body tracking app with seamless Apple Health integration. Track measurements, progress photos, and visualize your fitness journey with beautiful charts and analytics.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats container" aria-label="Highlights">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-value">Apple Health</div>
+            <div class="stat-label">bidirectional sync</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">15+</div>
+            <div class="stat-label">body measurements</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">Progress</div>
+            <div class="stat-label">photos &amp; analytics</div>
+          </div>
+        </div>
+      </section>
+      
+      
+
+      
+      <section id="features" class="features container" aria-label="App features">
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card">
+            <img src="images/homepage.png" alt="TrackIt dashboard with body measurements overview" loading="lazy" />
+            <h3>Smart Dashboard</h3>
+            <p>Real-time overview of your latest measurements with beautiful summary cards, progress trends, and quick actions for adding new data.</p>
+          </article>
+
+          <!-- Feature 2 -->
+          <article class="feature-card">
+            <img src="images/newentry.png" alt="Easy measurement entry with Apple Health sync" loading="lazy" />
+            <h3>Easy Measurement Entry</h3>
+            <p>Track 15+ body measurements including weight, body fat, BMI, and circumferences. Automatic sync with Apple Health and calculated metrics.</p>
+          </article>
+
+          <!-- Feature 3 -->
+          <article class="feature-card">
+            <img src="images/metrics.png" alt="Interactive charts and analytics for fitness progress" loading="lazy" />
+            <h3>Progress Analytics</h3>
+            <p>Interactive charts and trends with multiple time frames. Visualize your fitness journey with smooth animations and detailed insights.</p>
+          </article>
+
+          <!-- Feature 4 -->
+          <article class="feature-card">
+            <img src="images/photos.png" alt="Progress photos with before and after comparisons" loading="lazy" />
+            <h3>Progress Photos</h3>
+            <p>Capture and organize progress photos by date with secure storage. Side-by-side before/after comparisons to visualize your transformation.</p>
+          </article>
+
+          <!-- Feature 5 -->
+          <article class="feature-card">
+            <img src="images/metrics.png" alt="Apple Health integration with automatic sync" loading="lazy" />
+            <h3>Apple Health Sync</h3>
+            <p>Bidirectional sync with Apple Health and Apple Watch. Background updates every 5 minutes with smart conflict resolution and duplicate prevention.</p>
+          </article>
+
+          <!-- Feature 6 -->
+          <article class="feature-card">
+            <img src="images/homepage.png" alt="Secure data storage with privacy protection" loading="lazy" />
+            <h3>Privacy &amp; Security</h3>
+            <p>Local-first data storage with optional encrypted cloud backup. Full user control over data sharing with granular privacy settings.</p>
+          </article>
+        </div>
+      </section>
+
+      
+
+      <section id="why" class="why container">
+        <h2>Why TrackIt?</h2>
+        <p>
+          TrackIt combines comprehensive body tracking with seamless Apple Health integration in a clean, privacy-focused design. Track your fitness journey with precision, visualize progress with beautiful charts, and keep your data secure with local-first storage.
+        </p>
+      </section>
+
+      <section class="aso-highlights container" aria-label="Body tracking and health overview">
+        <div class="aso-grid">
+          <div class="aso-col">
+            <h2>Body Measurements &amp; Analytics</h2>
+            <ul class="checklist">
+              <li>15+ measurements: weight, height, body fat, BMI, circumferences</li>
+              <li>Automatic calculations: lean body mass, fat mass, FFMI, BMR, BSA</li>
+              <li>Interactive charts with multiple time frames (weekly to all-time)</li>
+              <li>Progress insights and automated trend analysis</li>
+              <li>Beautiful summary cards and real-time overview</li>
+            </ul>
+          </div>
+          <div class="aso-col">
+            <h2>Apple Health &amp; Privacy</h2>
+            <ul class="checklist">
+              <li>Bidirectional sync with Apple Health and Apple Watch</li>
+              <li>Background sync every 5 minutes with conflict resolution</li>
+              <li>Progress photos with secure storage and before/after comparisons</li>
+              <li>Local-first data storage with optional encrypted cloud backup</li>
+              <li>CSV export for data portability and migration</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Insights and privacy section for SEO and clarity -->
+      <section id="ios-26" class="seo-intro container" aria-label="Analytics and privacy">
+        <h2>Analytics &amp; Insights</h2>
+        <p>
+          Visualize your fitness journey with interactive charts showing progress trends across multiple time frames. Track body composition changes, measurement history, and calculated metrics with beautiful, easy-to-read analytics.
+        </p>
+        <h3 id="glass-effect-widgets">Privacy and Apple Health</h3>
+        <p>
+          All data syncs through Apple Health on your device with full user control. TrackIt respects your privacy with local-first storage, optional encrypted cloud backup, and granular permissions you can adjust anytime.
+        </p>
+      </section>
+
+      <section class="use-cases container" aria-label="Use cases for body tracking">
+        <h2>Popular ways people use TrackIt</h2>
+        <div class="use-cases-grid">
+          <article>
+            <h3>Weight management</h3>
+            <p>Track weight trends with body fat percentage and lean body mass calculations to monitor healthy weight loss or muscle gain progress.</p>
+          </article>
+          <article>
+            <h3>Body composition tracking</h3>
+            <p>Monitor body fat percentage, lean body mass, and fat mass with automatic calculations and visual progress charts over time.</p>
+          </article>
+          <article>
+            <h3>Fitness progress photos</h3>
+            <p>Capture progress photos organized by date with secure storage and side-by-side before/after comparisons to visualize transformation.</p>
+          </article>
+          <article>
+            <h3>Measurement tracking</h3>
+            <p>Record body circumferences including waist, bicep, chest, and thigh measurements with trend analysis and progress insights.</p>
+          </article>
+          <article>
+            <h3>Health metrics analysis</h3>
+            <p>Calculate and track BMI, FFMI, BMR, and body surface area with automatic updates based on your latest measurements.</p>
+          </article>
+          <article>
+            <h3>Apple Health integration</h3>
+            <p>Seamless bidirectional sync with Apple Health and Apple Watch for automatic data collection and comprehensive health tracking.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="seo-intro container" aria-label="iOS body tracking app with Apple Health">
+        <h2>iOS body tracking app with Apple Health</h2>
+        <p>
+          TrackIt connects all your body measurements, progress photos, and health metrics in one comprehensive app. Track weight, body fat, circumferences, and calculated metrics with seamless Apple Health integration.
+        </p>
+        <p>
+          Works perfectly with Apple Watch, fitness trackers, and other health apps through Apple Health. Keep your data private with local-first storage while enjoying automatic sync and backup options.
+        </p>
+      </section>
+
+      <section id="alternatives" class="alternatives container" aria-label="Alternatives to body tracking apps">
+        <h2>TrackIt vs other apps</h2>
+        <p>
+          MyFitnessPal focuses on nutrition tracking, Fitbit and Apple Health provide basic metrics, while fitness apps like Strong concentrate on workout logging. TrackIt specializes in comprehensive body measurement tracking with beautiful analytics and seamless Apple Health integration.
+        </p>
+        <p>
+          Use TrackIt alongside your favorite fitness apps while getting detailed body composition analysis, progress photos, and measurement trends in one dedicated, privacy-focused app.
+        </p>
+      </section>
+
+      <section id="reviews" class="reviews container" aria-label="User reviews">
+        <h2>What People Say About TrackIt</h2>
+
+        <div class="reviews-grid">
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Perfect body tracking</h3>
+            <p>Finally an app that tracks all my measurements in one place with beautiful charts. Apple Health sync works flawlessly.</p>
+            <p class="reviewer"><em>Sarah L.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Love the progress photos</h3>
+            <p>The before/after photo comparisons are incredibly motivating. Seeing my transformation side-by-side keeps me going.</p>
+            <p class="reviewer"><em>Mike C.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Comprehensive and clean</h3>
+            <p>Tracks everything I need - weight, body fat, all my measurements. The interface is clean and data entry is quick.</p>
+            <p class="reviewer"><em>Jessica R.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Great analytics</h3>
+            <p>The charts and trends help me understand my progress better than any other app. Time frame selection is perfect.</p>
+            <p class="reviewer"><em>David K.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Privacy focused</h3>
+            <p>Love that my data stays local unless I choose to backup. Finally an app that respects privacy while being functional.</p>
+            <p class="reviewer"><em>Anna M.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Apple Health integration</h3>
+            <p>Syncs perfectly with my Apple Watch and Health app. Background updates mean I never have to manually enter weight.</p>
+            <p class="reviewer"><em>Tom F.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Calculated metrics are helpful</h3>
+            <p>BMI, lean body mass, FFMI calculations save me time. Having everything computed automatically is incredibly useful.</p>
+            <p class="reviewer"><em>Rachel P.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Beautiful design</h3>
+            <p>The interface is gorgeous and the charts are smooth. Makes tracking my measurements actually enjoyable.</p>
+            <p class="reviewer"><em>Alex B.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Body composition tracking</h3>
+            <p>Finally can track body fat percentage properly with trends over time. The lean body mass calculations are spot on.</p>
+            <p class="reviewer"><em>Lauren H.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Measurement history</h3>
+            <p>Love being able to see all my circumference measurements over time. Progress is more visible than just weight alone.</p>
+            <p class="reviewer"><em>Chris D.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Data export feature</h3>
+            <p>Being able to export my data gives me peace of mind. Great that I'm not locked into any platform.</p>
+            <p class="reviewer"><em>Maria S.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Quick and reliable</h3>
+            <p>Fast data entry and reliable syncing. The app never crashes and updates my charts instantly.</p>
+            <p class="reviewer"><em>James W.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Motivation through visuals</h3>
+            <p>Seeing my progress in charts and photos keeps me motivated. The app makes small changes visible and encouraging.</p>
+            <p class="reviewer"><em>Sophie T.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">All-in-one solution</h3>
+            <p>Everything I need for body tracking in one place. No more juggling multiple apps or spreadsheets.</p>
+            <p class="reviewer"><em>Marcus J.</em></p>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <h3 class="review-title">Worth every penny</h3>
+            <p>The attention to detail and smooth user experience make this the best body tracking app I've used.</p>
+            <p class="reviewer"><em>Emma R.</em></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="faq container" aria-label="Frequently asked questions">
+        <h2>How TrackIt Works</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is TrackIt free to use?</summary>
+            <div class="faq-body">
+              <p>TrackIt works offline with core tracking features included. Optional backend sync for multi-device access and cloud backup may require a subscription.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How does Apple Health sync work?</summary>
+            <div class="faq-body">
+              <p>Grant TrackIt permissions in Apple Health for weight, height, body fat percentage, and waist circumference. The app syncs bidirectionally with background updates every 5 minutes.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What measurements can I track?</summary>
+            <div class="faq-body">
+              <p>Track 15+ measurements including weight, height, body fat, BMI, waist, bicep, chest, and thigh circumferences. Automatic calculations for lean body mass, fat mass, FFMI, BMR, and BSA.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I take progress photos?</summary>
+            <div class="faq-body">
+              <p>Yes. Capture progress photos organized by date with secure local storage. View side-by-side before/after comparisons to visualize your transformation over time.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What analytics are available?</summary>
+            <div class="faq-body">
+              <p>Interactive charts with multiple time frames from weekly to all-time views. Progress insights, trend analysis, and beautiful summary cards for quick overviews.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does TrackIt work offline?</summary>
+            <div class="faq-body">
+              <p>Yes. All core features work offline with local data storage using Core Data. Optional cloud sync provides backup and multi-device access when available.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How secure is my data?</summary>
+            <div class="faq-body">
+              <p>Data is stored locally by default with optional encrypted cloud backup. TrackIt follows Apple's privacy guidelines with granular control over data sharing permissions.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which devices are compatible?</summary>
+            <div class="faq-body">
+              <p>TrackIt requires iOS 17.0+ and works seamlessly with Apple Watch for automatic data collection and Apple Health integration.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I export my data?</summary>
+            <div class="faq-body">
+              <p>Yes. Export all your measurement data in CSV format for backup, analysis, or migration to other platforms at any time.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How accurate are calculated metrics?</summary>
+            <div class="faq-body">
+              <p>Calculated metrics like BMI, FFMI, BMR, lean body mass, and body surface area use scientifically validated formulas based on your accurate measurements.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does TrackIt work with other fitness apps?</summary>
+            <div class="faq-body">
+              <p>Yes. TrackIt integrates through Apple Health with other fitness and health apps, providing specialized body measurement tracking alongside your existing tools.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How often should I take measurements?</summary>
+            <div class="faq-body">
+              <p>For best results, take measurements consistently - daily for weight, weekly for circumferences, and monthly for progress photos. TrackIt's analytics work best with regular data.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What makes TrackIt different?</summary>
+            <div class="faq-body">
+              <p>TrackIt specializes in comprehensive body measurement tracking with beautiful analytics, seamless Apple Health sync, progress photos, and privacy-focused local-first storage.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I track multiple body composition goals?</summary>
+            <div class="faq-body">
+              <p>Yes. Track weight loss, muscle gain, or body recomposition with separate analytics for weight, body fat percentage, lean body mass, and circumference measurements.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is TrackIt suitable for athletes?</summary>
+            <div class="faq-body">
+              <p>Absolutely. TrackIt provides detailed body composition analysis including FFMI calculations and comprehensive measurement tracking ideal for athletes and serious fitness enthusiasts.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+    
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>TrackIt · © 2025</p>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#features">Features</a>
+          <a href="#why">Why TrackIt?</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://apps.apple.com/app/trackit/idYOUR_APP_ID" target="_blank" rel="noopener">Download</a>
+          <a href="#" target="_blank" rel="noopener">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      // Toggle 'scrolled' class and drive hero effects (fade/blur + parallax)
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const titleEl = document.querySelector('.app-title');
+      const subtitleEl = document.querySelector('.app-subtitle');
+      const iosBadgeEl = document.querySelector('.ios-badge');
+      const iosBadgeText = document.querySelector('.ios-badge-text');
+      const heroImg = document.querySelector('.hero-image');
+      const ctaDesktop = document.querySelector('.cta-desktop');
+      const mqDesktop = window.matchMedia('(min-width: 1024px)');
+
+      const setScrolled = () => {
+        document.body.classList.toggle('scrolled', window.scrollY > 4);
+      };
+
+      const clamp01 = (n) => Math.max(0, Math.min(1, n));
+      const updateHeroEffects = () => {
+        if (prefersReduced) return; // respect reduced motion
+        const y = window.scrollY || 0;
+        // Earlier threshold so fade starts sooner
+        const titleStart = 20,  titleRange = 180; // px – starts sooner
+        const subStart = 10,   subRange = 160; // px – starts even sooner
+        const t = clamp01((y - titleStart) / titleRange);
+        const blurMax = 8; // px
+        // Fade + blur titles
+        const parallaxFactor = 0.45; // same slower speed for title & subtitle
+        if (titleEl) {
+          titleEl.style.opacity = (1 - t).toFixed(3);
+          titleEl.style.filter = `blur(${(t * blurMax).toFixed(2)}px)`;
+          // Parallax: same factor as subtitle
+          const slow = y * parallaxFactor;
+          titleEl.style.transform = `translateY(${slow.toFixed(1)}px)`;
+        }
+        // Apply same fade/parallax to the iOS badge container,
+        // but blur only the inner text to keep Safari backdrop-filter working
+        if (iosBadgeEl) {
+          iosBadgeEl.style.opacity = (1 - t).toFixed(3);
+          const slowB = y * parallaxFactor;
+          iosBadgeEl.style.transform = `translateY(${slowB.toFixed(1)}px)`;
+        }
+        if (iosBadgeText) {
+          iosBadgeText.style.filter = `blur(${(t * blurMax).toFixed(2)}px)`;
+        }
+        if (subtitleEl) {
+          const ts = clamp01((y - subStart) / subRange);
+          subtitleEl.style.opacity = (1 - ts).toFixed(3);
+          subtitleEl.style.filter = `blur(${(ts * blurMax).toFixed(2)}px)`;
+          const slowS = y * parallaxFactor;
+          subtitleEl.style.transform = `translateY(${slowS.toFixed(1)}px)`;
+        }
+        // Disable image parallax: keep natural scroll
+        if (heroImg) {
+          heroImg.style.transform = 'none';
+        }
+
+        // Desktop-only: apply same fade/blur/slow scroll to the App Store badge
+        if (ctaDesktop && mqDesktop.matches) {
+          ctaDesktop.style.opacity = (1 - t).toFixed(3);
+          ctaDesktop.style.filter = `blur(${(t * blurMax).toFixed(2)}px)`;
+          const slowCta = y * parallaxFactor;
+          ctaDesktop.style.transform = `translateY(${slowCta.toFixed(1)}px)`;
+        } else if (ctaDesktop) {
+          // Reset when not on desktop
+          ctaDesktop.style.opacity = '';
+          ctaDesktop.style.filter = '';
+          ctaDesktop.style.transform = '';
+        }
+      };
+
+      let ticking = false;
+      const onScroll = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            setScrolled();
+            updateHeroEffects();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      };
+
+      // Initial paint
+      setScrolled();
+      updateHeroEffects();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    </script>
+  </body>
+  </html>
